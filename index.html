@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+    />
+    <title>家庭资产管理 · 小清新版</title>
+    <link rel="stylesheet" href="./style.css" />
+    <!-- Chart.js 用于绘制饼图 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <h1>家庭资产管理</h1>
+        <p class="subtitle">日式简约 · 慢慢靠近躺平</p>
+      </header>
+
+      <main class="layout">
+        <section class="panel panel-form">
+          <h2>基础信息</h2>
+          <div class="field-group">
+            <label>基础货币</label>
+            <select id="baseCurrency">
+              <option value="CNY">CNY（人民币）</option>
+              <option value="USD">USD（美元）</option>
+            </select>
+          </div>
+
+          <h2>资产列表</h2>
+          <div id="assetList" class="list"></div>
+          <button id="addAssetBtn" class="btn primary">＋ 添加资产</button>
+
+          <h2>负债列表</h2>
+          <div id="liabilityList" class="list"></div>
+          <button id="addLiabilityBtn" class="btn secondary">＋ 添加负债</button>
+
+          <h2>躺平目标</h2>
+          <div class="field-group">
+            <label>目标名称</label>
+            <input id="goalName" type="text" placeholder="例如：基本躺平" />
+          </div>
+          <div class="field-group">
+            <label>目标每月被动收入</label>
+            <div class="inline">
+              <input
+                id="goalPassiveIncome"
+                type="number"
+                min="0"
+                step="100"
+                placeholder="如 8000"
+              />
+              <span class="suffix" id="goalCurrencyLabel">CNY / 月</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label>预期年化收益率（%）</label>
+            <input
+              id="goalReturnRate"
+              type="number"
+              min="0"
+              max="50"
+              step="0.5"
+              placeholder="如 3.5"
+            />
+          </div>
+        </section>
+
+        <section class="panel panel-charts">
+          <h2>资产结构</h2>
+          <canvas id="assetPie" height="220"></canvas>
+
+          <h2>净资产 vs 负债</h2>
+          <canvas id="debtPie" height="220"></canvas>
+
+          <section class="summary">
+            <h2>小结</h2>
+            <div class="summary-row">
+              <span>总资产</span>
+              <span id="totalAssets">-</span>
+            </div>
+            <div class="summary-row">
+              <span>总负债</span>
+              <span id="totalLiabilities">-</span>
+            </div>
+            <div class="summary-row">
+              <span>净资产</span>
+              <span id="netWorth">-</span>
+            </div>
+            <div class="summary-row">
+              <span>负债率</span>
+              <span id="debtRatio">-</span>
+            </div>
+            <div class="summary-row">
+              <span>躺平进度</span>
+              <span id="chillProgress">-</span>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <!-- 使用普通脚本，兼容性更好 -->
+    <script src="./main.js"></script>
+  </body>
+  </html>
